@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CRUD App</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Management System</h1>
+        </header>
+        
+        <!-- Form Section for Adding/Editing Students -->
+        <section class="form-section">
+            <h2>Add / Edit Student</h2>
+            <form id="student-form">
+                <!-- Hidden input to store student ID during edit -->
+                <input type="hidden" id="student-id">
+                
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required placeholder="Enter student name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required placeholder="Enter student email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" required placeholder="Enter student age" min="1">
+                </div>
+                
+                <button type="submit" id="submit-btn">Save Student</button>
+                <button type="button" id="cancel-btn" style="display: none;">Cancel Edit</button>
+            </form>
+        </section>
+
+        <!-- Table Section for Viewing Students -->
+        <section class="table-section">
+            <h2>Students List</h2>
+            <div class="table-responsive">
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-body">
+                        <!-- Student rows will be injected here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Supabase JS Client via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
